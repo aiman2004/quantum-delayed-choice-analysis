@@ -10,6 +10,7 @@
 \usepackage{tikz}
 \usepackage{pgfplots}
 \usepackage{graphicx} % Essential for external images
+\graphicspath{{../images/}}
 \usepackage{bm} % Safe bold math
 \pgfplotsset{compat=1.18}
 \usepgfplotslibrary{fillbetween}
@@ -432,7 +433,7 @@
 		\begin{column}{0.55\textwidth}
 			\begin{figure}
 				\centering
-				\includegraphics[width=\textwidth, height=5.5cm, keepaspectratio]{"photon count vs phase shift c=0 and c=1.png"}
+				\includegraphics[width=\textwidth, height=5.5cm, keepaspectratio]{photon_count_data.png}
 			\end{figure}
 		\end{column}
 		\begin{column}{0.45\textwidth}
@@ -455,7 +456,7 @@
 		\begin{column}{0.55\textwidth}
 			\begin{figure}
 				\centering
-				\includegraphics[width=\textwidth, height=5.5cm, keepaspectratio]{"cuve fitting.png"}
+				\includegraphics[width=\textwidth, height=5.5cm, keepaspectratio]{smoothed_photon_count.png}
 			\end{figure}
 		\end{column}
 		\begin{column}{0.45\textwidth}
@@ -478,7 +479,7 @@
 		\begin{column}{0.55\textwidth}
 			\begin{figure}
 				\centering
-				\includegraphics[width=\textwidth, height=5.5cm, keepaspectratio]{"radian curve fit.png"}
+				\includegraphics[width=\textwidth, height=5.5cm, keepaspectratio]{distribution_function_analysis.png}
 			\end{figure}
 		\end{column}
 		\begin{column}{0.45\textwidth}
@@ -501,7 +502,7 @@
 		\begin{column}{0.55\textwidth}
 			\begin{figure}
 				\centering
-				\includegraphics[width=\textwidth, height=5.5cm, keepaspectratio]{"photon count vs phase shift qiskit.png"}
+				\includegraphics[width=\textwidth, height=5.5cm, keepaspectratio]{photon_count_vs_phase_shift_qiskit.png}
 			\end{figure}
 		\end{column}
 		\begin{column}{0.45\textwidth}
@@ -524,7 +525,7 @@
 		\begin{column}{0.55\textwidth}
 			\begin{figure}
 				\centering
-				\includegraphics[width=\textwidth, height=5.5cm, keepaspectratio]{"scatter plot.png"}
+				\includegraphics[width=\textwidth, height=5.5cm, keepaspectratio]{scatter_plot.png}
 			\end{figure}
 		\end{column}
 		\begin{column}{0.45\textwidth}

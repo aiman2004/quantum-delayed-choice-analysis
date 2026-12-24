@@ -1,33 +1,46 @@
-# Statistical Analysis of the Quantum Delayed Choice Experiment ⚛️
+# Quantum delayed choice
 
-![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)
-![Qiskit](https://img.shields.io/badge/IBM_Qiskit-Enabled-purple.svg)
-![SciPy](https://img.shields.io/badge/SciPy-Statistics-lightblue.svg)
-![LaTeX](https://img.shields.io/badge/LaTeX-Beamer-green.svg)
+Simulated photon counts for Wheeler's delayed choice experiment, analysed in Python and repeated as a two-qubit circuit in Qiskit.
 
-## Overview
-This repository contains the code, data, and presentation materials for a rigorous statistical analysis of Wheeler's Delayed Choice *gedankenexperiment*. The project bridges theoretical quantum optics with empirical data science, mathematically falsifying classical local realism.
+![Simulated photon counts against the phase shift. Left, without the second beam splitter, both detectors stay near 1,670 counts. Right, with the second beam splitter, the counts of the two detectors rise and fall in opposite waves.](images/photon_count_data.png)
 
-This work was developed for the **PHY3003: Statistics and Data Analysis in Physical Sciences** course at the **Indian Institute of Science Education and Research (IISER), Thiruvananthapuram**.
+## The idea
 
-## Project Architecture
+A single photon enters a Mach-Zehnder interferometer. Whether the second beam splitter is in place is only decided after the photon has passed the first one.
 
-The analysis is divided into four distinct phases:
+- **Without the second beam splitter** (left, C = 0), both detectors count about the same number of photons at every phase shift.
+- **With the second beam splitter** (right, C = 1), the two paths interfere, and the counts rise and fall with the phase shift.
 
-1. **Theoretical Framework:** Formalisation of a single-photon Mach-Zehnder Interferometer (MZI) using density matrices ($\rho$) and unitary $SU(2)$ operators, augmented with experimental imperfections ($\eta$, dark counts, visibility).
-2. **Data Acquisition (Monte Carlo):** Generation of a synthetic dataset utilising a Poisson Point Process to accurately model single-photon shot noise ($\pm \sqrt{N}$) across continuous phase shifts.
-3. **Core Statistical Analysis:**
-   * **Non-Linear Regression:** Application of the Levenberg-Marquardt algorithm (`scipy.optimize.curve_fit`) to extract empirical fringe visibility.
-   * **Hypothesis Falsification:** Execution of Pearson’s $\chi^2$ Goodness-of-Fit tests to formally reject classical particle mechanics ($p \ll 0.01$).
-4. **Hardware Validation:** Mapping the optical apparatus to a quantum logic circuit (Hadamard, Phase, and Controlled-Hadamard gates) using **IBM Qiskit** to validate the classical simulation against a true state-vector backend.
+## What we did
 
-## Repository Structure
+1. **Theory.** We described the interferometer with density matrices and unitary operators, then added detector efficiency, dark counts and limited visibility.
+2. **Simulation.** We drew photon counts with Poisson noise for 100 phase settings.
+3. **Analysis.** We fitted a cosine to the interference curve and compared the counts with an even 50/50 split, using Pearson's chi-squared test.
+4. **Qiskit.** We built the same setup as a circuit with a controlled Hadamard gate and ran it on the Aer simulator, with 5,000 shots at each of 50 phase settings.
 
-```text
-├── images/                     # High-resolution matplotlib plots and circuit graphs
-├── src/
-│   └── da_project.py           # Main Python execution script
-├── presentation/
-│   ├── main.tex                # LaTeX Beamer source code
-│   └── Presentation.pdf        # Compiled presentation slides
-└── README.md
+With the second beam splitter in place, the test rejects the even split (p < 0.05) at 97 of 100 phase settings in our simulation, and at 48 of 50 in the Qiskit run. The three exceptions in our simulation lie where the two curves cross.
+
+## What it does not show
+
+All counts are simulated, and the circuit ran on a simulator, not on quantum hardware. The simulation also does not include when the choice is made. The project shows how to analyse such an experiment. It is not experimental evidence about nature.
+
+## Files
+
+| File | Content |
+| --- | --- |
+| [Notebook](src/delayed_choice_analysis.ipynb) | Theory, simulation, analysis and all plots |
+| [Slides](presentation/slides.pdf) | The presentation, with its [LaTeX source](presentation/main.tex) |
+| [Images](images) | The plots as separate pictures |
+
+## Run it yourself
+
+```bash
+pip install numpy pandas scipy matplotlib qiskit qiskit-aer notebook
+jupyter notebook src/delayed_choice_analysis.ipynb
+```
+
+Run the cells from top to bottom. The notebook creates its own data.
+
+## About
+
+Group project by the three authors named on the first slide, for the course PHY3003, Statistics and Data Analysis in Physical Sciences, at IISER Thiruvananthapuram, 2026.
